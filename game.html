@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexLearn | Level Up Your Skills</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6E44FF;
+            --secondary: #F72585;
+            --accent: #2EC4B6;
+            --dark: #1A1A2E;
+            --light: #F8F9FA;
+            --card-bg: #ffffff;
+            --success: #4CC9F0;
+            --warning: #FFBE0B;
+            --gradient: linear-gradient(135deg, var(--primary), var(--secondary));
+            --shadow: 0 10px 30px rgba(110, 68, 255, 0.15);
+            --border-radius: 16px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .app-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header Styling */
+        .app-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            margin-bottom: 30px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .logo-icon {
+            background: var(--gradient);
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: var(--gradient);
+            border-radius: 3px;
+            transition: width 0.3s;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: var(--gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: var(--gradient);
+            border-radius: var(--border-radius);
+            padding: 40px;
+            color: white;
+            margin-bottom: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            max-width: 600px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 25px;
+            opacity: 0.9;
+        }
+
+        .cta-button {
+            background: white;
+            color: var(--primary);
+            border: none;
+            padding: 14px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: inline-block;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .hero-decoration {
+            position: absolute;
+            right: -50px;
+            top: -50px;
+            width: 350px;
+            height: 350px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        /* Dashboard Section */
+        .dashboard {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 25px;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .card-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        /* Progress Section */
+        .progress-item {
+            margin-bottom: 20px;
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+
+        .progress-bar {
+            height: 10px;
+            background: #e9ecef;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            border-radius: 5px;
+            background: var(--gradient);
+            transition: width 1s ease-in-out;
+        }
+
+        /* Assignment Cards */
+        .assignments {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .assignment-card {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s;
+        }
+
+        .assignment-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .assignment-image {
+            height: 160px;
+            overflow: hidden;
+        }
+
+        .assignment-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .assignment-card:hover .assignment-image img {
+            transform: scale(1.05);
+        }
+
+        .assignment-content {
+            padding: 20px;
+        }
+
+        .assignment-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+
+        .assignment-description {
+            color: #6c757d;
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+        }
+
+        .assignment-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .difficulty {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .difficulty.easy {
+            background: rgba(76, 201, 240, 0.2);
+            color: var(--success);
+        }
+
+        .difficulty.medium {
+            background: rgba(255, 190, 11, 0.2);
+            color: var(--warning);
+        }
+
+        .difficulty.hard {
+            background: rgba(247, 37, 133, 0.2);
+            color: var(--secondary);
+        }
+
+        .start-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .start-btn:hover {
+            background: #5a36d6;
+        }
+
+        /* Quiz Styling */
+        .quiz-container {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+            margin-bottom: 40px;
+        }
+
+        .quiz-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .quiz-title {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+
+        .quiz-progress {
+            height: 8px;
+            background: #e9ecef;
+            border-radius: 4px;
+            margin-bottom: 20px;
+        }
+
+        .quiz-progress-fill {
+            height: 100%;
+            background: var(--gradient);
+            border-radius: 4px;
+            transition: width 0.5s;
+        }
+
+        .question-container {
+            margin-bottom: 30px;
+        }
+
+        .question-text {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        .options-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+        }
+
+        .option {
+            padding: 15px 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.2s;
+            border: 2px solid transparent;
+        }
+
+        .option:hover {
+            background: #e9ecef;
+            transform: translateX(5px);
+        }
+
+        .option.selected {
+            border-color: var(--primary);
+            background: rgba(110, 68, 255, 0.1);
+        }
+
+        .quiz-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .action-btn {
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-weight: 500;
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s;
+        }
+
+        .prev-btn {
+            background: #f8f9fa;
+            color: var(--dark);
+        }
+
+        .prev-btn:hover {
+            background: #e9ecef;
+        }
+
+        .next-btn {
+            background: var(--primary);
+            color: white;
+        }
+
+        .next-btn:hover {
+            background: #5a36d6;
+        }
+
+        /* Leaderboard */
+        .leaderboard {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 25px;
+            box-shadow: var(--shadow);
+        }
+
+        .leaderboard-item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            background: #f8f9fa;
+        }
+
+        .rank {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: var(--gradient);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            margin-right: 15px;
+        }
+
+        .user-details {
+            flex-grow: 1;
+        }
+
+        .user-name {
+            font-weight: 500;
+        }
+
+        .user-score {
+            font-size: 0.9rem;
+            color: #6c757d;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+            
+            .assignments {
+                grid-template-columns: 1fr;
+            }
+            
+            nav ul {
+                gap: 15px;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+        }
+
+        /* Animations */
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        .celebration {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.5s;
+        }
+
+        .celebration.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .celebration-content {
+            background: white;
+            padding: 40px;
+            border-radius: var(--border-radius);
+            text-align: center;
+            max-width: 500px;
+        }
+
+        .celebration h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+
+        .celebration p {
+            margin-bottom: 30px;
+            font-size: 1.2rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo">
+                <div class="logo-icon">NL</div>
+                <span>NexLearn</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#">Dashboard</a></li>
+                    <li><a href="#">Courses</a></li>
+                    <li><a href="#">Assignments</a></li>
+                    <li><a href="#">Progress</a></li>
+                </ul>
+            </nav>
+            <div class="user-info">
+                <div class="avatar">JS</div>
+                <span>Hi, Jessica!</span>
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Level Up Your Skills with Personalized Learning</h1>
+                <p>Get assignments tailored to your progress, learning style, and goals. No cap, this is the real deal. 🚀</p>
+                <button class="cta-button">Explore Courses</button>
+            </div>
+            <div class="hero-decoration"></div>
+        </section>
+
+        <!-- Dashboard -->
+        <section class="dashboard">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Your Progress</h2>
+                </div>
+                <div class="progress-item">
+                    <div class="progress-info">
+                        <span>Web Development</span>
+                        <span>75%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 75%"></div>
+                    </div>
+                </div>
+                <div class="progress-item">
+                    <div class="progress-info">
+                        <span>Data Science</span>
+                        <span>45%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 45%"></div>
+                    </div>
+                </div>
+                <div class="progress-item">
+                    <div class="progress-info">
+                        <span>UX Design</span>
+                        <span>30%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 30%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Recommended For You</h2>
+                </div>
+                <p>Based on your progress and interests, we recommend focusing on JavaScript frameworks next. This will complete your full-stack development skillset.</p>
+                <button class="cta-button" style="margin-top: 20px;">View Recommendations</button>
+            </div>
+        </section>
+
+        <!-- Personalized Assignments -->
+        <h2 style="margin-bottom: 20px; font-size: 1.8rem;">Your Personalized Assignments</h2>
+        <section class="assignments">
+            <div class="assignment-card">
+                <div class="assignment-image">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/aaaf5d1c-4557-434c-b64d-dd162bd4874a.png" alt="JavaScript Mastery Course with interactive coding exercises">
+                </div>
+                <div class="assignment-content">
+                    <h3 class="assignment-title">JavaScript Mastery</h3>
+                    <p class="assignment-description">Level up your JS skills with interactive coding challenges and real-world projects.</p>
+                    <div class="assignment-footer">
+                        <span class="difficulty medium">Medium</span>
+                        <button class="start-btn">Start</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="assignment-card">
+                <div class="assignment-image">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/7a6394ee-90c7-4b31-9b98-d569598f96b8.png" alt="React.js Fundamentals with hands-on project building">
+                </div>
+                <div class="assignment-content">
+                    <h3 class="assignment-title">React Fundamentals</h3>
+                    <p class="assignment-description">Build modern web applications with React. Based on your JS progress.</p>
+                    <div class="assignment-footer">
+                        <span class="difficulty hard">Hard</span>
+                        <button class="start-btn">Start</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="assignment-card">
+                <div class="assignment-image">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/13a35d2f-92d1-4330-8964-8717f62d15c2.png" alt="UI/UX Design principles with practical exercises">
+                </div>
+                <div class="assignment-content">
+                    <h3 class="assignment-title">UI/UX Design Principles</h3>
+                    <p class="assignment-description">Learn to create beautiful and functional user interfaces and experiences.</p>
+                    <div class="assignment-footer">
+                        <span class="difficulty easy">Easy</span>
+                        <button class="start-btn">Start</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Quiz -->
+        <h2 style="margin-bottom: 20px; font-size: 1.8rem;">Quick Knowledge Check</h2>
+        <section class="quiz-container">
+            <div class="quiz-header">
+                <h3 class="quiz-title">JavaScript Concepts</h3>
+                <p>Test your understanding of key JS concepts</p>
+            </div>
+            
+            <div class="quiz-progress">
+                <div class="quiz-progress-fill" style="width: 40%"></div>
+            </div>
+            
+            <div class="question-container">
+                <h4 class="question-text">Which of the following is NOT a JavaScript data type?</h4>
+                <div class="options-container">
+                    <div class="option">undefined</div>
+                    <div class="option selected">float</div>
+                    <div class="option">symbol</div>
+                    <div class="option">bigint</div>
+                </div>
+            </div>
+            
+            <div class="quiz-actions">
+                <button class="action-btn prev-btn">Previous</button>
+                <button class="action-btn next-btn">Next Question</button>
+            </div>
+        </section>
+
+        <!-- Leaderboard -->
+        <h2 style="margin-bottom: 20px; font-size: 1.8rem;">Learning Leaderboard</h2>
+        <section class="leaderboard">
+            <div class="leaderboard-item">
+                <div class="rank">1</div>
+                <div class="user-details">
+                    <div class="user-name">Alex Chen</div>
+                    <div class="user-score">950 points • Web Development</div>
+                </div>
+            </div>
+            <div class="leaderboard-item">
+                <div class="rank">2</div>
+                <div class="user-details">
+                    <div class="user-name">Maya Rodriguez</div>
+                    <div class="user-score">890 points • Data Science</div>
+                </div>
+            </div>
+            <div class="leaderboard-item">
+                <div class="rank">3</div>
+                <div class="user-details">
+                    <div class="user-name">Jordan Smith</div>
+                    <div class="user-score">840 points • UX Design</div>
+                </div>
+            </div>
+            <div class="leaderboard-item">
+                <div class="rank">4</div>
+                <div class="user-details">
+                    <div class="user-name">You</div>
+                    <div class="user-score">780 points • Web Development</div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Celebration Modal -->
+    <div class="celebration">
+        <div class="celebration-content">
+            <h2>Level Up! 🎉</h2>
+            <p>You've completed the JavaScript Mastery assignment and earned 50 points!</p>
+            <button class="cta-button">Continue Learning</button>
+        </div>
+    </div>
+
+    <script>
+        // Interactive elements
+        document.addEventListener('DOMContentLoaded', function() {
+            // Option selection
+            const options = document.querySelectorAll('.option');
+            options.forEach(option => {
+                option.addEventListener('click', function() {
+                    options.forEach(opt => opt.classList.remove('selected'));
+                    this.classList.add('selected');
+                });
+            });
+            
+            // Start assignment buttons
+            const startButtons = document.querySelectorAll('.start-btn');
+            startButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // In a real app, this would navigate to the assignment
+                    document.querySelector('.celebration').classList.add('active');
+                });
+            });
+            
+            // Close celebration modal
+            document.querySelector('.celebration .cta-button').addEventListener('click', function() {
+                document.querySelector('.celebration').classList.remove('active');
+            });
+        });
+    </script>
+</body>
+</html>
